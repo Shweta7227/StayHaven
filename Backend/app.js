@@ -2,9 +2,9 @@ const express= require("express");
 const app= express();
 const mongoose = require("mongoose");
 const Listing = require ("./models/listing.js");
-const path = require("path");
-const methodOverride =require("method-override");
-const ejsMate=require("ejs-mate");
+const path = require("path"); //Helps work with file paths
+const methodOverride =require("method-override"); //Allows PUT and DELETE through HTML forms
+const ejsMate=require("ejs-mate"); //enable ejs layouts
 const Review= require("./models/review.js");
 
 //Middleware 
@@ -63,15 +63,16 @@ app.get("/listings",async (req,res)=>{
 
 });
 
-//Create route
+//Create new listing route
 app.post("/listings",async(req,res)=>{
     const newListing = new Listing(req.body.listings);
+    // console.log("New Listing is : ",newListing);
     await newListing.save();
     res.redirect("/listings");
 
 })
 
-//new route
+//new route 
 app.get("/listings/new",(req,res)=>{
 
     res.render("listings/new.ejs");
@@ -101,6 +102,7 @@ app.get("/listings/:id",async(req,res)=>{
 
 //delete route
 app.delete("/listings/:id",async(req,res)=>{
+    //destructuring id from req.params
     let {id}=req.params;
     const dlt =await Listing.findByIdAndDelete(id);
     console.log(dlt);
@@ -110,7 +112,7 @@ app.delete("/listings/:id",async(req,res)=>{
 //Review Route
 app.post("/listings/:id/review",async(req,res)=>{
  const listing = await Listing.findById(req.params.id);
- console.log("Our listing id is : ",listing);
+//  console.log("Our listing is : ",listing);
  console.dir(req.body,{depth:null});
  const newReview= new Review(req.body.review);
  console.log("Review is : ",newReview);
